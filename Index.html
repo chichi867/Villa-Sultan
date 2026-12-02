@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{color:#111 !important}
+body{font-family:sans-serif;background:#E1F5FE !important;margin:0;padding:10px;text-align:center;color:#111}
+.card{background:#fff !important;border-radius:14px;padding:12px;margin:10px 0;border:3px solid #FF9800;color:#111}
+button{border:none;border-radius:10px;padding:12px 14px;font-weight:900}
+.hijau{background:#2E7D32 !important;color:#fff !important;width:95%;padding:18px;font-size:20px}
+input{padding:16px;width:85%;border:3px solid #FF9800;border-radius:10px;font-size:22px;text-align:center;background:#fff !important;color:#111}
+.uangBox{background:#2E7D32 !important;color:#fff !important;padding:14px;border-radius:14px;font-size:24px;font-weight:900}
+.uangBox span{color:#fff !important}
+.tokoItem{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #eee;padding:12px;text-align:left;background:#fff;color:#111}
+.beliBtn{background:#1565C0 !important;color:#fff !important;padding:12px 18px;font-size:16px}
+#villa{width:340px;height:380px;background:linear-gradient(#87CEEB 0 50%, #7CB342 50% 100%);border:3px solid #795548;border-radius:12px;margin:auto;position:relative;overflow:hidden}
+h2,h3,p,div,span,b,small{color:#111}
+h3{color:#111 !important}
+#status{background:#FFEB3B !important;color:#111 !important}
+#soal{background:#FFF9C4 !important;color:#111 !important}
+</style>
+</head>
+<body>
+<h2>🏰 VILLA MEWAH SULTAN!</h2>
+<div class="uangBox">💰 DUIT KAMU: Rp <span id="duit">0</span><br><span style="font-size:14px">Mewah: <span id="persen">0%</span> | Benar: <span id="benar">0</span></span></div>
+<div style="background:#FFEB3B;padding:10px;border-radius:10px;font-weight:900;margin:8px" id="status">🏚️ MASIH TANAH KOSONG! KERJA DULU!</div>
+<div class="card" style="border-color:#2E7D32">
+<h3>🧮 1. KERJA DI SINI! HITUNG DAPET DUIT!</h3>
+<div id="soal" style="font-size:24px;font-weight:900;background:#FFF9C4;padding:12px;border-radius:10px">🍚 Beras Rp 15.000 x 2<br>+ 🍜 Mie Rp 3.500 x 2 = ?</div>
+<p>Jawaban soal ini 37000, coba ketik 37000!</p>
+<input id="jawab" type="number" placeholder="Ketik jawaban...">
+<br><br>
+<button class="hijau" onclick="cek()">✅ CEK JAWABAN - DAPET DUIT!</button>
+<p id="pesan" style="font-weight:900;font-size:18px"></p>
+</div>
+<div class="card" style="border-color:#1565C0">
+<h3>🛒 2. TOKO BELANJA - BELI DI SINI! 👇</h3>
+<div class="tokoItem"><div><b>🧱 1. Pondasi Sultan</b><br>Rp 20.000<br><span id="st-pondasi">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('pondasi')">BELI</button></div>
+<div class="tokoItem"><div><b>🏠 2. Lantai 1</b><br>Rp 30.000<br><span id="st-lantai1">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('lantai1')">BELI</button></div>
+<div class="tokoItem"><div><b>🏠 3. Lantai 2 - RUMAH TINGKAT!</b><br>Rp 50.000<br><span id="st-lantai2">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('lantai2')">BELI</button></div>
+<div class="tokoItem"><div><b>🏠 4. Atap Merah Mewah</b><br>Rp 30.000<br><span id="st-atap">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('atap')">BELI</button></div>
+<div class="tokoItem"><div><b>🚪 5. Pintu + Jendela</b><br>Rp 25.000<br><span id="st-pintu">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('pintu')">BELI</button></div>
+<div class="tokoItem"><div><b>🌅 6. Balkon</b><br>Rp 20.000<br><span id="st-balkon">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('balkon')">BELI</button></div>
+<div class="tokoItem"><div><b>🏊 7. KOLAM RENANG!</b><br>Rp 80.000<br><span id="st-kolam">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('kolam')">BELI</button></div>
+<div class="tokoItem"><div><b>🌷 8. TAMAN + POHON + BUNGA</b><br>Rp 40.000<br><span id="st-taman">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('taman')">BELI</button></div>
+<div class="tokoItem"><div><b>🏠 9. Garasi</b><br>Rp 30.000<br><span id="st-garasi">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('garasi')">BELI</button></div>
+<div class="tokoItem"><div><b>🚗 10. MOBIL MEWAH!</b><br>Rp 100.000<br><span id="st-mobil">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('mobil')">BELI</button></div>
+<div class="tokoItem"><div><b>🛋️ 11. Perabot Mewah</b><br>Rp 50.000<br><span id="st-perabot">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('perabot')">BELI</button></div>
+<div class="tokoItem"><div><b>✨ 12. Pagar + Lampu Hias</b><br>Rp 30.000<br><span id="st-pagar">❌ Belum dibeli</span></div><button class="beliBtn" onclick="beli('pagar')">BELI</button></div>
+</div>
+<div class="card" style="border-color:#795548">
+<h3>🏰 3. VILLA KAMU!</h3>
+<div id="villa">
+<div id="tanah" style="position:absolute;bottom:0;width:100%;height:180px;background:#8BC34A;text-align:center;padding-top:10px;color:#111">🌱 TANAH KOSONG</div>
+<div id="pondasi" style="display:none;position:absolute;bottom:150px;left:70px;width:200px;height:15px;background:#9E9E9E"></div>
+<div id="lantai1" style="display:none;position:absolute;bottom:165px;left:80px;width:180px;height:80px;background:#FFE0B2;border:2px solid #795548"></div>
+<div id="lantai2" style="display:none;position:absolute;bottom:245px;left:100px;width:140px;height:70px;background:#FFF3E0;border:2px solid #795548"></div>
+<div id="atap" style="display:none;position:absolute;bottom:315px;left:80px;width:180px;height:0;border-left:25px solid transparent;border-right:25px solid transparent;border-bottom:45px solid #D32F2F"></div>
+<div id="pintu" style="display:none;position:absolute;bottom:165px;left:155px;width:35px;height:60px;background:#5D4037;color:#fff !important;font-size:10px;line-height:60px">PINTU</div>
+<div id="jendela" style="display:none;position:absolute;bottom:190px;left:95px;width:35px;height:30px;background:#B3E5FC;border:2px solid #fff">🪟</div>
+<div id="jendela2" style="display:none;position:absolute;bottom:265px;left:115px;width:30px;height:25px;background:#B3E5FC;border:2px solid #fff">🪟</div>
+<div id="balkon" style="display:none;position:absolute;bottom:245px;left:180px;width:60px;height:20px;background:#FF9800;color:#fff !important;font-size:9px;line-height:20px">BALKON</div>
+<div id="kolam" style="display:none;position:absolute;bottom:20px;left:15px;width:120px;height:70px;background:#29B6F6;border-radius:12px;border:3px solid #fff;text-align:center;line-height:70px;font-size:24px">🏊‍♂️💦</div>
+<div id="taman" style="display:none;position:absolute;bottom:20px;right:10px;width:160px;height:80px;text-align:center;font-size:28px">🌷🌳🌻🌴<br><span style="font-size:11px;background:#fff;padding:2px;border-radius:6px">TAMAN + POHON</span></div>
+<div id="garasi" style="display:none;position:absolute;bottom:165px;left:10px;width:55px;height:70px;background:#BDBDBD;border:2px solid #333;text-align:center;font-size:10px">GARASI</div>
+<div id="mobil" style="display:none;position:absolute;bottom:110px;left:5px;font-size:36px">🚗💨</div>
+<div id="lampu" style="display:none;position:absolute;top:5px;left:5px;font-size:24px">💡✨</div>
+<div id="pagar" style="display:none;position:absolute;bottom:0;width:100%;height:18px;background:#6D4C41;color:#fff !important;font-size:11px">▓▓ PAGAR MEWAH ▓▓</div>
+<div id="perabot" style="display:none;position:absolute;bottom:170px;right:5px;font-size:22px">🛋️📺</div>
+</div>
+</div>
+<script>
+var duit=0;var benar=0;var jawabanBenar=37000;
+var daftarHarga=[15000,17000,28000,16000,3500,2000,8000,12000];
+var daftarNama=["🍚 Beras","🛢️ Minyak","🥚 Telur","🧂 Gula","🍜 Mie","☕ Kopi","🥛 Susu","🧻 Tisu"];
+var hargaBeli={pondasi:20000,lantai1:30000,lantai2:50000,atap:30000,pintu:25000,balkon:20000,kolam:80000,taman:40000,garasi:30000,mobil:100000,perabot:50000,pagar:30000};
+var namaBeli={pondasi:"Pondasi",lantai1:"Lantai 1",lantai2:"Lantai 2",atap:"Atap",pintu:"Pintu + Jendela",balkon:"Balkon",kolam:"Kolam Renang",taman:"Taman",garasi:"Garasi",mobil:"Mobil Mewah",perabot:"Perabot",pagar:"Pagar + Lampu"};
+var dibeli=[];
+function buatSoal(){var i1=Math.floor(Math.random()*8);var i2=Math.floor(Math.random()*8);var j1=Math.floor(Math.random()*4)+1;var j2=Math.floor(Math.random()*4)+1;jawabanBenar=daftarHarga[i1]*j1+daftarHarga[i2]*j2;document.getElementById('soal').innerHTML=daftarNama[i1]+" Rp "+daftarHarga[i1]+" x "+j1+"<br>+ "+daftarNama[i2]+" Rp "+daftarHarga[i2]+" x "+j2+" = ?";document.getElementById('jawab').value='';}
+function cek(){var j=document.getElementById('jawab').value;if(j==""){document.getElementById('pesan').innerText='Isi dulu jawabannya!';return;}if(parseInt(j)==jawabanBenar){var h=15000+Math.floor(Math.random()*10000);duit=duit+h;benar=benar+1;document.getElementById('pesan').innerText='✅ BENAR! +Rp '+h+'!';document.getElementById('pesan').style.color='green';}else{document.getElementById('pesan').innerText='❌ SALAH! Jawabannya Rp '+jawabanBenar;document.getElementById('pesan').style.color='red';}document.getElementById('duit').innerText=duit;document.getElementById('benar').innerText=benar;buatSoal();updatePersen();}
+function updatePersen(){var p=Math.round(dibeli.length/12*100);document.getElementById('persen').innerText=p+'%';var s=document.getElementById('status');if(p==0)s.innerText='🏚️ MASIH TANAH KOSONG! KERJA DULU!';else if(p<40)s.innerText='🚧 LAGI DIBANGUN... '+p+'%';else if(p<80)s.innerText='🏠 UDAH JADI RUMAH TINGKAT! '+p+'%';else if(p<100)s.innerText='✨ UDAH MEWAH BANGET! '+p+'%';else s.innerText='🏆 VILLA SULTAN SELESAI! KAMU JADI SULTAN! 👑';}
+function beli(id){var sudah=false;for(var k=0;k<dibeli.length;k++){if(dibeli[k]==id)sudah=true;}if(sudah){alert('Udah dibeli!');return;}if(duit<hargaBeli[id]){alert('Duit kurang! Butuh Rp '+hargaBeli[id]+' Duitmu Rp '+duit+' Kerja dulu di atas!');return;}duit=duit-hargaBeli[id];dibeli.push(id);document.getElementById('duit').innerText=duit;document.getElementById(id).style.display='block';document.getElementById('st-'+id).innerText='✅ SUDAH DIBELI!';document.getElementById('st-'+id).style.color='green';if(id=='pintu'){document.getElementById('jendela').style.display='block';document.getElementById('jendela2').style.display='block';}if(id=='pagar'){document.getElementById('lampu').style.display='block';}alert('🎉 Berhasil beli '+namaBeli[id]+'!');updatePersen();if(dibeli.length==12){setTimeout(function(){alert('👑 SELAMAT! VILLA MEWAHMU JADI!');},500);}}
+</script>
+</body>
+</html>
